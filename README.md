@@ -1,55 +1,105 @@
 # AI Help Desk
 
-A help desk where AI connects client complaints to the one fault behind them.
+Un help desk in cui l'AI collega i reclami dei clienti all'unico guasto che li causa.
 
-> **Status: in development.** The design and the technical plan are finished, and the code is next. The images below show the design, not a running app.
+> **Stato: in sviluppo.** Progettazione e piano tecnico sono completi, il codice è il prossimo passo. Questo README descrive la prima versione dell'app e le immagini mostrano il design. L'avanzamento è nella [roadmap](#roadmap).
 
-## The problem
+![Design: la nota dell'AI segnala che due clienti usano lo stesso server](images/suggestion.png)
 
-One client writes "the shared folder is slow". Another writes "my uploads stop at 99%". They look like two problems, but both can come from the same failing server. A support person who reads one message at a time can easily miss the link.
+## Indice
 
-![Design: the AI note says that two clients use the same storage server](images/suggestion.png)
+- [Il problema](#il-problema)
+- [Funzionalità](#funzionalità)
+- [Come funziona l'AI](#come-funziona-lai)
+- [Architettura](#architettura)
+- [Tecnologie](#tecnologie)
+- [Avvio](#avvio)
+- [Test e valutazione](#test-e-valutazione)
+- [Privacy e sicurezza](#privacy-e-sicurezza)
+- [Roadmap](#roadmap)
+- [Limiti](#limiti)
 
-## What it will do
+## Il problema
 
-- Show every client conversation in one place
-- Suggest the likely cause, the reason, and how certain it is
-- Draft replies that a person checks before sending
-- Show which systems have a problem and which clients are affected
-- Put the most urgent work first
+Un cliente scrive: "la cartella condivisa è lenta". Un altro: "i caricamenti si fermano al 99%". Sembrano due problemi diversi, ma possono dipendere dallo stesso server guasto. Chi legge un messaggio alla volta rischia di non vedere il collegamento.
 
-![Design: the failing disk is found, with the steps to fix it](images/cause-found.png)
+## Funzionalità
 
-## How the AI part works
+- **Conversazioni:** tutti i clienti in un unico posto, con i loro sistemi e i problemi passati
+- **Trova una soluzione:** causa probabile, motivo, passi da seguire e livello di certezza
+- **Bozze di risposta:** l'AI scrive, una persona controlla e invia
+- **Stato dei sistemi:** quali sistemi hanno un problema e quali clienti sono coinvolti
+- **Panoramica:** le cose da fare, con le più urgenti in alto
 
-1. **Code collects the facts:** the messages, the client's systems, and other open tickets on the same system.
-2. **Private details are hidden,** such as phone numbers and email addresses.
-3. **The LLM explains the likely cause** using only those facts, and names the ones it used.
-4. **Code checks the answer.** If it names a fact that was not sent, it is rejected.
-5. **A person decides.** The AI never sends a message by itself.
+![Design: il disco guasto è stato trovato, con i passi per risolvere](images/cause-found.png)
 
-The AI can say "confirmed" only after a system check has found the cause. If the facts are not enough, the right answer is "unknown".
+## Come funziona l'AI
 
-## Planned stack
+1. **Il codice raccoglie i fatti:** messaggi, sistemi del cliente e altri ticket aperti sullo stesso sistema.
+2. **I dati privati vengono nascosti,** come numeri di telefono e indirizzi email.
+3. **L'LLM spiega la causa probabile** usando solo quei fatti e indica quali ha usato.
+4. **Il codice controlla la risposta.** Se cita un fatto che non ha ricevuto, la risposta viene scartata.
+5. **Decide una persona.** L'AI non invia mai messaggi da sola.
 
-Python, FastAPI, PostgreSQL, React, TypeScript, Docker and an LLM API
+L'AI può dire "confermato" solo dopo che un controllo ha trovato la causa. Se i fatti non bastano, la risposta giusta è "non lo so", con una domanda da fare al cliente.
+
+## Architettura
+
+```
+Interfaccia web (React)
+        |
+API (FastAPI)  ->  regole e raccolta dei fatti  ->  PostgreSQL
+        |
+Servizio LLM (chiamato solo dal backend)
+```
+
+Le priorità della panoramica sono calcolate da codice normale, non dall'AI: l'ordine è sempre prevedibile e facile da testare. L'app resta utilizzabile anche se il servizio AI non risponde.
+
+## Tecnologie
+
+| Parte | Tecnologie |
+|---|---|
+| Backend | Python, FastAPI, SQLAlchemy, Pydantic |
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Database | PostgreSQL |
+| AI | API di un LLM, con risposte in formato strutturato |
+| Strumenti | Docker Compose, pytest |
+
+## Avvio
+
+Il codice non è ancora disponibile. Con la prima versione, un solo comando di Docker Compose avvierà database, backend e interfaccia. Le istruzioni saranno aggiunte qui.
+
+## Test e valutazione
+
+- **Test automatici** sulle regole, con un'AI simulata, per non dipendere dal servizio esterno
+- **Valutazione dell'AI** su almeno 30 casi inventati, compresi casi simili ma senza una causa comune, casi con poche informazioni e messaggi che cercano di ingannare l'AI
+
+I risultati saranno pubblicati qui, con la data e il modello usato.
+
+## Privacy e sicurezza
+
+- I messaggi dei clienti sono trattati come testo non affidabile: le istruzioni al loro interno non vengono eseguite.
+- La chiave del servizio AI resta nel backend e non viene mai pubblicata.
+- Ogni messaggio richiede l'approvazione di una persona.
 
 ## Roadmap
 
-- [x] Design and technical plan
-- [ ] Project setup with Docker
-- [ ] Client list and chat
-- [ ] AI reply drafts
-- [ ] Systems and incidents
-- [ ] "Find a solution", which links complaints to a cause
-- [ ] Overview of what to do first
-- [ ] Evaluation on at least 30 test cases, with the score published here
-- [ ] Online demo
+- [x] Design e piano tecnico
+- [ ] Configurazione del progetto con Docker
+- [ ] Elenco dei clienti e chat
+- [ ] Bozze di risposta con l'AI
+- [ ] Sistemi e incidenti
+- [ ] "Trova una soluzione", che collega i reclami alla causa
+- [ ] Panoramica delle priorità
+- [ ] Valutazione con risultati pubblicati
+- [ ] Demo online
 
-## Limits
+Il piano di lavoro, in inglese, è in [PLAN.md](PLAN.md).
 
-All clients and systems are made up, and the system checks will be simulated. The first version has one support person and no login.
+## Limiti
 
-## Author
+Clienti e sistemi sono inventati e i controlli sui sistemi sono simulati. La prima versione prevede una sola persona di supporto e non ha login.
 
-Ali Reza Baqeri · [GitHub](https://github.com/Ali-Reza-Baqeri-01) · [LinkedIn](https://www.linkedin.com/in/ali-reza-baqeri-977342368/)
+## Autore
+
+**Ali Reza Baqeri** · [GitHub](https://github.com/Ali-Reza-Baqeri-01) · [LinkedIn](https://www.linkedin.com/in/ali-reza-baqeri-977342368/)
