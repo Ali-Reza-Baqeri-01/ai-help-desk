@@ -1,12 +1,12 @@
 # AI Help Desk
 
+**Italiano** · [English](README.en.md)
+
 Un help desk in cui l'AI collega i reclami dei clienti all'unico guasto che li causa. L'AI propone, il codice controlla, una persona decide.
 
 [![Demo: tre reclami, una sola causa e una risposta pronta per ogni cliente](demo/ai-help-desk-demo.gif)](demo/ai-help-desk-demo.mp4)
 
 *Clicca sull'immagine per aprire il video completo, con musica (50 secondi).*
-
-> **Stato:** la prima versione funziona in locale. La demo online è il prossimo passo.
 
 ## Indice
 
@@ -19,7 +19,6 @@ Un help desk in cui l'AI collega i reclami dei clienti all'unico guasto che li c
 - [Avvio](#avvio)
 - [Test e valutazione](#test-e-valutazione)
 - [Privacy e sicurezza](#privacy-e-sicurezza)
-- [Roadmap](#roadmap)
 - [Limiti](#limiti)
 
 ## Il problema
@@ -137,20 +136,6 @@ Poi apri http://localhost:3000. Senza chiave, l'app usa risposte AI di esempio. 
 - La chiave del servizio AI resta sul server e non viene mai pubblicata.
 - Ogni messaggio richiede l'approvazione di una persona.
 - Un limite giornaliero blocca le chiamate all'AI oltre una certa soglia.
-
-## Roadmap
-
-- [x] Design e piano tecnico
-- [x] Configurazione del progetto con Docker
-- [x] Elenco dei clienti e chat
-- [x] Bozze di risposta con l'AI
-- [x] Sistemi e incidenti
-- [x] "Trova una soluzione", che collega i reclami alla causa
-- [x] Panoramica delle priorità
-- [x] Valutazione con risultati pubblicati
-- [ ] Demo online
-
-Il piano iniziale, in inglese, è in [PLAN.md](PLAN.md). È stato scritto prima del codice, quindi alcune tecnologie sono cambiate.
 
 ## Limiti
 
