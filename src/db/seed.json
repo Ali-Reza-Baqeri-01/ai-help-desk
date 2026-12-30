@@ -1,0 +1,565 @@
+{
+  "note": "Made-up data. AI texts are examples of good answers.",
+  "clients": [
+    {
+      "id": "marta",
+      "name": "Marta Rinaldi",
+      "company": "Rinaldi Dental Studio",
+      "role": "office manager",
+      "phone": "+39 011 555 0112",
+      "email": "marta@rinaldi-dental.example",
+      "colour": "#FFD8C2",
+      "summary": "Dental studio with 9 people, two of them working from home. They depend on the shared calendar, so VPN problems stop their work quickly.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "9, Windows 11"
+        },
+        {
+          "label": "Remote access",
+          "value": "VPN server 1"
+        },
+        {
+          "label": "Email",
+          "value": "Microsoft 365"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 1"
+        }
+      ],
+      "systems": [
+        "vpn1",
+        "st1"
+      ],
+      "past_problems": [
+        {
+          "date": "12 Nov",
+          "problem": "VPN would not connect after an update",
+          "fix": "fixed by reinstalling the app"
+        },
+        {
+          "date": "3 Sep",
+          "problem": "New laptop setup",
+          "fix": "completed"
+        }
+      ],
+      "unread": false,
+      "messages": [
+        {
+          "sender": "client",
+          "time": "09:12",
+          "text": "Hi, the VPN keeps disconnecting this morning. It drops about every ten minutes."
+        },
+        {
+          "sender": "support",
+          "time": "09:15",
+          "text": "Hi Marta, sorry about that. Is it only your computer, or your colleagues too?"
+        },
+        {
+          "sender": "client",
+          "time": "09:18",
+          "text": "Two of us, both working from home. In the office everything is fine.\nI have patients booked from 10, so I need the calendar."
+        }
+      ],
+      "ai_examples": {
+        "solution": {
+          "cause": "The VPN server is probably dropping the home connections",
+          "why": "Two people have the same problem, but only from home. In the office, without the VPN, everything works.",
+          "steps": [
+            "Check the VPN server for dropped connections since this morning.",
+            "Move Marta and her colleague to the backup VPN address.",
+            "If it holds for 15 minutes, restart the main VPN service after working hours."
+          ],
+          "sure": "Fairly sure. A log check would confirm it."
+        },
+        "reply": "Hi Marta, the problem looks like it is on our VPN server, not on your computers. Please disconnect, choose \"Backup\" in the VPN app and connect again. That should keep your calendar open for your 10 o'clock patients. I'm checking the main server now.",
+        "more_info": "Hi Marta, two quick questions so I can find this faster:\n1. What message do you see when the VPN disconnects?\n2. Did it start this morning, or was it already happening yesterday?",
+        "check": "Hi Marta, could you try this? It takes two minutes:\n1. Close the VPN app completely.\n2. Connect your phone to the same Wi-Fi and open any website.\n3. Open the VPN app and connect again.\nTell me if the website opened, and if the VPN drops again."
+      }
+    },
+    {
+      "id": "elena",
+      "name": "Elena Conti",
+      "company": "Conti & Partners",
+      "role": "partner",
+      "phone": "+39 011 555 0127",
+      "email": "elena@conti-partners.example",
+      "colour": "#C9DBFF",
+      "summary": "Law office with 14 people who open large PDFs all day. Slow files affect the whole team. This is their first storage problem.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "14, Windows 11"
+        },
+        {
+          "label": "Remote access",
+          "value": "None"
+        },
+        {
+          "label": "Email",
+          "value": "Microsoft 365"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 2"
+        }
+      ],
+      "systems": [
+        "st2"
+      ],
+      "past_problems": [
+        {
+          "date": "21 Oct",
+          "problem": "Scanner did not save to the folder",
+          "fix": "fixed by correcting the folder path"
+        }
+      ],
+      "unread": true,
+      "messages": [
+        {
+          "sender": "client",
+          "time": "09:06",
+          "text": "The shared folder is very slow today. Opening one PDF takes almost a minute."
+        }
+      ],
+      "ai_examples": {
+        "solution": {
+          "cause": "Our storage server may be slow, not Elena's computer",
+          "why": "Davide Greco reported failed uploads 12 minutes before Elena. Both use the same storage server.",
+          "steps": [
+            "Check the health and free space of the storage server.",
+            "Ask Elena if her colleagues see the same delay.",
+            "If the server is the cause, tell both clients together."
+          ],
+          "sure": "Not certain yet. Two similar reports, but the server has not been checked."
+        },
+        "reply": "Hi Elena, thanks for telling us. This may be a problem on our storage server, and I'm checking it now. You don't need to change anything on your computer. If a PDF is urgent, tell me which one and I'll send it to you.",
+        "more_info": "Hi Elena, two quick questions:\n1. Are your colleagues seeing the same delay?\n2. Is it slow for every file, or only for large ones?",
+        "check": "Hi Elena, could you try this?\n1. Copy one PDF from the shared folder to your desktop.\n2. Open the copy.\nIf the copy opens quickly, the problem is on our side and not on your computer."
+      }
+    },
+    {
+      "id": "davide",
+      "name": "Davide Greco",
+      "company": "Greco Arredi",
+      "role": "administration",
+      "phone": "+39 011 555 0135",
+      "email": "davide@greco-arredi.example",
+      "colour": "#FFE58F",
+      "summary": "Furniture company with 22 people. They upload invoices every morning, so a failed upload delays their payments.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "16, Windows 11"
+        },
+        {
+          "label": "Remote access",
+          "value": "VPN server 1"
+        },
+        {
+          "label": "Email",
+          "value": "Google Workspace"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 2"
+        }
+      ],
+      "systems": [
+        "vpn1",
+        "st2"
+      ],
+      "past_problems": [
+        {
+          "date": "9 Dec",
+          "problem": "Upload was slow for one hour",
+          "fix": "ended by itself, cause not found"
+        },
+        {
+          "date": "17 Jun",
+          "problem": "Extra storage space",
+          "fix": "added"
+        }
+      ],
+      "unread": true,
+      "messages": [
+        {
+          "sender": "client",
+          "time": "08:54",
+          "text": "Good morning, I can't upload invoices. It stays at 99% and then shows an error."
+        }
+      ],
+      "ai_examples": {
+        "solution": {
+          "cause": "The upload finishes, but our storage server does not save it",
+          "why": "Stopping at 99% means the file was sent. Elena Conti also reports a slow shared folder on the same server.",
+          "steps": [
+            "Check the free space and disk health of the storage server.",
+            "Try uploading a small test file yourself.",
+            "Ask Davide to wait before he tries again, to avoid duplicate invoices."
+          ],
+          "sure": "Fairly sure it is on our side. The server check comes first."
+        },
+        "reply": "Good morning Davide, your invoices are being sent, but our server seems to have trouble saving them. I'm checking it now. Please don't upload them again yet, so we avoid duplicates. I'll write to you as soon as you can retry.",
+        "more_info": "Good morning Davide, can you help me with two details?\n1. What does the error message say?\n2. How big is the file, and is it a PDF?",
+        "check": "Good morning Davide, could you try this?\n1. Choose one small file, under 1 MB.\n2. Upload only that file.\nTell me if it finishes or stops at 99% again."
+      }
+    },
+    {
+      "id": "paolo",
+      "name": "Paolo Ferri",
+      "company": "Ferri Trasporti",
+      "role": "owner",
+      "phone": "+39 011 555 0148",
+      "email": "paolo@ferri-trasporti.example",
+      "colour": "#D9D0FF",
+      "summary": "Transport company with 6 people. Paolo is often on the road and reads his email on his phone.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "4, Windows 11"
+        },
+        {
+          "label": "Phones",
+          "value": "6, company email"
+        },
+        {
+          "label": "Email",
+          "value": "Microsoft 365"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 1"
+        }
+      ],
+      "systems": [
+        "st1"
+      ],
+      "past_problems": [
+        {
+          "date": "8 Aug",
+          "problem": "Account locked after a password change",
+          "fix": "unlocked, phone password updated"
+        }
+      ],
+      "unread": false,
+      "messages": [
+        {
+          "sender": "client",
+          "time": "08:31",
+          "text": "I changed my password yesterday and now I can't log in to my email."
+        },
+        {
+          "sender": "support",
+          "time": "08:40",
+          "text": "Hi Paolo, does it fail on your phone, on your computer, or on both?"
+        }
+      ],
+      "ai_examples": {
+        "solution": {
+          "cause": "A device is probably still using the old password",
+          "why": "The problem began right after Paolo changed his password. Repeated old logins can lock an account.",
+          "steps": [
+            "Check if the account is locked, and unlock it.",
+            "Ask Paolo to update the password on every device.",
+            "If it still fails, send him a new password reset link."
+          ],
+          "sure": "Very common after a password change."
+        },
+        "reply": "Hi Paolo, one of your devices is probably still using the old password, and that can lock your account. Please turn off email on your phone, then log in on your computer with the new password. If that works, update the password on your phone too.",
+        "more_info": "Hi Paolo, what exactly does the login page say: wrong password, or account locked? And do you read this email on other devices too?",
+        "check": "Hi Paolo, could you try this?\n1. Put your phone in airplane mode.\n2. On your computer, open your email in a private browser window.\n3. Type the new password by hand.\nTell me what you see. Please never send me the password itself."
+      }
+    },
+    {
+      "id": "sara",
+      "name": "Sara Villa",
+      "company": "Villa Architetti",
+      "role": "architect",
+      "phone": "+39 011 555 0153",
+      "email": "sara@villa-architetti.example",
+      "colour": "#BFE9E4",
+      "summary": "Architecture studio with 5 people. The printer came back after a restart, so this ticket can probably be closed.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "5, macOS"
+        },
+        {
+          "label": "Printer",
+          "value": "1, on Wi-Fi"
+        },
+        {
+          "label": "Email",
+          "value": "Google Workspace"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 1"
+        }
+      ],
+      "systems": [
+        "st1"
+      ],
+      "past_problems": [
+        {
+          "date": "28 Dec",
+          "problem": "Printer shown as offline",
+          "fix": "back after a restart"
+        }
+      ],
+      "unread": false,
+      "messages": [
+        {
+          "sender": "client",
+          "time": "Mon",
+          "text": "The office printer shows as offline, but it is switched on."
+        },
+        {
+          "sender": "support",
+          "time": "Mon",
+          "text": "Please turn it off, wait 30 seconds and turn it on again. Does it come back?"
+        },
+        {
+          "sender": "client",
+          "time": "Mon",
+          "text": "Yes, it works now. Thank you!"
+        }
+      ],
+      "ai_examples": {
+        "solution": {
+          "cause": "This looks solved",
+          "why": "Sara wrote that the printer works again after a restart.",
+          "steps": [
+            "Ask if she needs anything else.",
+            "If it happens again, give the printer a fixed network address."
+          ],
+          "sure": "Confirmed by the client."
+        },
+        "reply": "Great, I'm glad it works again! If the printer goes offline another time, write to me and I'll set it up so it keeps the same network address.",
+        "more_info": "Good to hear! Has the printer gone offline before, or was this the first time?",
+        "check": "Hi Sara, when you have a minute, could you print one test page from another computer? That way we know it works for everyone."
+      }
+    },
+    {
+      "id": "luca",
+      "name": "Luca Moretti",
+      "company": "Moretti Vini",
+      "role": "sales manager",
+      "phone": "+39 011 555 0169",
+      "email": "luca@moretti-vini.example",
+      "colour": "#F6CBE0",
+      "summary": "Winery with 11 people. They sell by email, so messages landing in spam can cost them orders.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "8, Windows 11"
+        },
+        {
+          "label": "Remote access",
+          "value": "None"
+        },
+        {
+          "label": "Email",
+          "value": "Own domain, Microsoft 365"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 1"
+        }
+      ],
+      "systems": [
+        "st1"
+      ],
+      "past_problems": [
+        {
+          "date": "16 Dec",
+          "problem": "Changed website provider",
+          "fix": "domain settings moved"
+        }
+      ],
+      "unread": false,
+      "messages": [
+        {
+          "sender": "client",
+          "time": "Mon",
+          "text": "Customers say our emails end up in their spam folder. Can you check?"
+        },
+        {
+          "sender": "support",
+          "time": "Mon",
+          "text": "Yes, I'll look at your email settings and write back to you."
+        }
+      ],
+      "ai_examples": {
+        "solution": {
+          "cause": "Moretti Vini's email settings may not prove who the sender is",
+          "why": "Their domain settings moved recently, when they changed website provider. When many customers find messages in spam, the sender checks (SPF, DKIM and DMARC) are often missing or wrong.",
+          "steps": [
+            "Check the three sender records for the company's domain.",
+            "Correct any that are missing or wrong.",
+            "Send test emails to two different providers."
+          ],
+          "sure": "A likely cause, but the records have not been checked."
+        },
+        "reply": "Hi Luca, I'm checking the settings that prove your emails really come from you. When they are missing, messages often end up in spam. I'll write to you when I know if they need a correction.",
+        "more_info": "Hi Luca, can you tell me two things?\n1. When did customers start noticing this?\n2. Do they mostly use Gmail, Outlook or something else?",
+        "check": "Hi Luca, could you try this?\n1. Send a short email from your work address to a personal address.\n2. Look in the inbox and in the spam folder.\nTell me where it arrived."
+      }
+    },
+    {
+      "id": "giulia",
+      "name": "Giulia Bianchi",
+      "company": "Studio Bianchi",
+      "role": "accountant",
+      "phone": "+39 011 555 0174",
+      "email": "giulia@studio-bianchi.example",
+      "colour": "#CDE8B5",
+      "summary": "Accounting office with 8 people. They save client documents all day, and tax deadlines leave them no spare time.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "8, Windows 11"
+        },
+        {
+          "label": "Remote access",
+          "value": "VPN server 1"
+        },
+        {
+          "label": "Email",
+          "value": "Microsoft 365"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 2"
+        }
+      ],
+      "systems": [
+        "vpn1",
+        "st2"
+      ],
+      "past_problems": [
+        {
+          "date": "5 Nov",
+          "problem": "New employee needed an account",
+          "fix": "created"
+        }
+      ],
+      "unread": false,
+      "messages": []
+    },
+    {
+      "id": "matteo",
+      "name": "Matteo Gallo",
+      "company": "Gallo Viaggi",
+      "role": "owner",
+      "phone": "+39 011 555 0181",
+      "email": "matteo@gallo-viaggi.example",
+      "colour": "#F3D3A8",
+      "summary": "Travel agency with 4 people. They answer customers by email and phone, often from home in the evening.",
+      "facts": [
+        {
+          "label": "Computers",
+          "value": "4, Windows 11"
+        },
+        {
+          "label": "Remote access",
+          "value": "VPN server 1"
+        },
+        {
+          "label": "Email",
+          "value": "Microsoft 365"
+        },
+        {
+          "label": "Files",
+          "value": "Storage server 1"
+        }
+      ],
+      "systems": [
+        "vpn1",
+        "st1"
+      ],
+      "past_problems": [
+        {
+          "date": "20 Nov",
+          "problem": "Phone did not receive email",
+          "fix": "fixed by adding the account again"
+        }
+      ],
+      "unread": false,
+      "messages": []
+    }
+  ],
+  "systems": [
+    {
+      "id": "st2",
+      "name": "Storage server 2",
+      "kind": "storage",
+      "does": "Shared folders and uploads",
+      "incident": {
+        "symptom": "Opening files takes much longer than usual since 08:50.",
+        "cause_found_by_check": "Disk 3 is failing. No files are lost, because the other disks keep a second copy.",
+        "steps": [
+          "Replace disk 3 today, after checking that last night's backup is complete.",
+          "Let the server copy the data to the new disk.",
+          "Tell every client who reported it when it is finished."
+        ],
+        "reported_by": [
+          "elena",
+          "davide"
+        ],
+        "update_message": "we found the cause: one disk in our storage server is failing. Your files are safe. We are replacing the disk today. The folder may stay a little slow until tonight, and I'll write to you as soon as everything is back to normal.",
+        "fixed_message": "our storage server is repaired and working normally again."
+      }
+    },
+    {
+      "id": "vpn1",
+      "name": "VPN server 1",
+      "kind": "vpn",
+      "does": "Remote access from home",
+      "incident": {
+        "symptom": "It has dropped 14 connections since 07:30.",
+        "cause_found_by_check": "Its processor is at 100%, so it answers too late and the VPN apps on home computers disconnect.",
+        "steps": [
+          "Move the affected people to the backup VPN.",
+          "Find out what is using the processor, and stop it if it is safe.",
+          "Restart the VPN service after working hours, and plan a bigger server if it happens again."
+        ],
+        "reported_by": [
+          "marta"
+        ],
+        "update_message": "we found the cause: our VPN server is overloaded, so it drops connections. Please choose \"Backup\" in the VPN app and connect again. We are fixing the main server today.",
+        "fixed_message": "our VPN server is working normally again, so you can go back to the main connection."
+      }
+    },
+    {
+      "id": "st1",
+      "name": "Storage server 1",
+      "kind": "storage",
+      "does": "Shared folders and uploads",
+      "status": "Used by Marta, Paolo, Sara, Luca and Matteo"
+    },
+    {
+      "id": "vpn2",
+      "name": "Backup VPN",
+      "kind": "vpn",
+      "does": "Used when VPN server 1 has a problem",
+      "status": "Ready"
+    },
+    {
+      "id": "fw",
+      "name": "Firewall",
+      "kind": "firewall",
+      "does": "Protects the whole network",
+      "status": "No attacks found today"
+    },
+    {
+      "id": "bk",
+      "name": "Nightly backup",
+      "kind": "backup",
+      "does": "Copies all client files",
+      "status": "Last copy finished at 03:20"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  --color-ink: #17171a;
+  --color-soft: #5d5d66;
+  --color-side: #f4f4f5;
+  --color-chosen: #dedee3;
+  --color-line: #e4e4e7;
+  --color-edge: #8a8a94;
+  --color-brand: #1546e0;
+  --color-client: #f1f1f3;
+  /* Yellow always means "written by AI". Do not use it for anything else. */
+  --color-ai: #fff1b8;
+  --color-ai-ink: #5c4a00;
+  --color-ai-edge: #b89600;
+  --color-problem: #ffdcd0;
+  --color-problem-ink: #8a1f00;
+
+  /* Phone: one screen at a time. Wide: the client info has its own column. */
+  --breakpoint-tablet: 760px;
+  --breakpoint-wide: 1141px;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-base text-ink;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
